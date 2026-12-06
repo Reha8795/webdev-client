@@ -13,6 +13,6 @@ export default function Session({ children }: { children: React.ReactNode }) {
       setPending(false);
     })();
   }, [dispatch]);
-  if (pending) return null;
+  if (pending) return <div style={{padding:40}}>Loading Kambaz…</div>;
   return <>{children}</>;
 }
