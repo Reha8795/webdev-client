@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import * as quizzesClient from "../../../../../client/quizzes";
+import Editor from "react-simple-wysiwyg";
 
 const field = "border border-slate-300 rounded px-3 py-2 w-full";
 const row = "flex items-start gap-4 mb-3";
@@ -27,7 +28,7 @@ export default function QuizEditor() {
       </div>
 
       <div className={row}><label className={lbl}>Title</label><input className={field} value={q.title} onChange={(e) => set("title", e.target.value)} /></div>
-      <div className={row}><label className={lbl}>Description</label><textarea className={field} rows={3} value={q.description} onChange={(e) => set("description", e.target.value)} /></div>
+      <div className={row}><label className={lbl}>Description</label><div className="w-full"><Editor value={q.description || ""} onChange={(e) => set("description", e.target.value)} /></div></div>
       <div className={row}><label className={lbl}>Quiz Type</label>
         <select className={field} value={q.quizType} onChange={(e) => set("quizType", e.target.value)}>
           <option>Graded Quiz</option><option>Practice Quiz</option><option>Graded Survey</option><option>Ungraded Survey</option>

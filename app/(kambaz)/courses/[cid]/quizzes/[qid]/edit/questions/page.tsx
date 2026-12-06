@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import * as quizzesClient from "../../../../../../client/quizzes";
+import Editor from "react-simple-wysiwyg";
 
 const inp = "border border-slate-300 rounded px-2 py-1";
 
@@ -47,7 +48,7 @@ export default function QuestionsEditor() {
             <span className="text-slate-500">pts</span>
             <button className="text-red-600" onClick={() => delQ(i)}>Delete</button>
           </div>
-          <textarea className={inp + " w-full mb-3"} rows={2} placeholder="Question text" value={q.question} onChange={(e) => upd(i, { question: e.target.value })} />
+          <div className="mb-3"><Editor value={q.question} onChange={(e) => upd(i, { question: e.target.value })} /></div>
 
           {q.type === "MULTIPLE_CHOICE" && (
             <div>

@@ -22,6 +22,7 @@ export default function Quizzes() {
   const { currentUser } = useSelector((s: RootState) => s.accountReducer);
   const isFaculty = currentUser?.role === "FACULTY";
   const [quizzes, setQuizzes] = useState<any[]>([]);
+  const [sortBy, setSortBy] = useState("name");
   const [scores, setScores] = useState<Record<string, number | null>>({});
 
   const load = async () => {
@@ -49,7 +50,7 @@ export default function Quizzes() {
     <div id="wd-quizzes">
       <div className="flex justify-between items-center mb-3">
         <h3 className="text-xl font-bold">Quizzes</h3>
-        {isFaculty && <button id="wd-add-quiz" className="bg-red-600 text-white rounded px-3 py-2" onClick={addQuiz}>+ Quiz</button>}
+        {isFaculty && (<div className="flex gap-2 items-center"><select className="border border-slate-300 rounded px-2 py-1 text-sm" value={sortBy} onChange={(e) => setSortBy(e.target.value)}><option value="name">Sort: Name</option><option value="due">Sort: Due Date</option><option value="available">Sort: Available Date</option></select><button id="wd-add-quiz" className="bg-red-600 text-white rounded px-3 py-2" onClick={addQuiz}>+ Quiz</button></div>)}
       </div>
 
       {quizzes.length === 0 && (
@@ -57,7 +58,7 @@ export default function Quizzes() {
       )}
 
       <ul className="list-none p-0 border border-slate-200 rounded">
-        {quizzes.map((q) => (
+        {[...quizzes].sort((a, b) => sortBy === "name" ? (a.title||"").localeCompare(b.title||"") : sortBy === "due" ? (a.dueDate||"").localeCompare(b.dueDate||"") : (a.availableDate||"").localeCompare(b.availableDate||"")).map((q) => (
           <li key={q._id} className="wd-quiz-list-item flex items-center gap-3 px-4 py-3 border-b border-slate-100 last:border-b-0 border-l-4 border-l-green-600">
             <button title="toggle publish" onClick={() => isFaculty && togglePublish(q)} className="text-lg">
               {q.published ? "✅" : "🚫"}
@@ -74,7 +75,7 @@ export default function Quizzes() {
             </div>
             {isFaculty && (
               <div className="flex gap-2">
-                <Link href={`/courses/${cid}/quizzes/${q._id}/edit`} className="border border-slate-300 rounded px-2 py-1 text-sm">Edit</Link>
+                <Link href={`/courses/${cid}/quizzes/${q._id}`} className="border border-slate-300 rounded px-2 py-1 text-sm">Edit</Link>
                 <button className="border border-slate-300 rounded px-2 py-1 text-sm" onClick={() => togglePublish(q)}>{q.published ? "Unpublish" : "Publish"}</button>
                 <button className="bg-red-600 text-white rounded px-2 py-1 text-sm" onClick={() => removeQuiz(q)}>Delete</button>
               </div>
