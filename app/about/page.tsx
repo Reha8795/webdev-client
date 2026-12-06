@@ -1,7 +1,7 @@
 export default function About() {
   return (
     <div id="wd-project-info" style={{ padding: 24, maxWidth: 700, margin: "0 auto" }}>
-      <h1>Kambaz Quizzes — Project Information</h1>
+      <h1>Kambaz — Quizzes & Pazza Project Information</h1>
       <h3>Team Members</h3>
       <ul>
         <li>Reha Bhalchandra Jambavadekar — Section CS 5610-09 (Online), Fall 2026</li>

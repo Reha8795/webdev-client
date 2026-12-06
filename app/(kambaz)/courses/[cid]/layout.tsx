@@ -11,11 +11,12 @@ export default function CoursesLayout({ children }: { children: React.ReactNode 
   useEffect(() => { (async () => { try { setCourse(await coursesClient.fetchCourse(cid)); } catch {} })(); }, [cid]);
 
   const seg = pathname.split("/").filter(Boolean)[3] || "home";
-  const labelFor: Record<string, string> = { home: "Home", modules: "Modules", quizzes: "Quizzes", assignments: "Assignments", people: "People" };
+  const labelFor: Record<string, string> = { home: "Home", modules: "Modules", quizzes: "Quizzes", pazza: "Pazza", assignments: "Assignments", people: "People" };
   const nav = [
     { id: "wd-course-home-link", href: `/courses/${cid}/home`, label: "Home", key: "home" },
     { id: "wd-course-modules-link", href: `/courses/${cid}/modules`, label: "Modules", key: "modules" },
     { id: "wd-course-quizzes-link", href: `/courses/${cid}/quizzes`, label: "Quizzes", key: "quizzes" },
+    { id: "wd-course-pazza-link", href: `/courses/${cid}/pazza`, label: "Pazza", key: "pazza" },
     { id: "wd-course-assignments-link", href: `/courses/${cid}/assignments`, label: "Assignments", key: "assignments" },
     { id: "wd-course-people-link", href: `/courses/${cid}/people/table`, label: "People", key: "people" },
   ];
