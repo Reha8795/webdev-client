@@ -17,6 +17,7 @@ export default function Labs() {
         <li><Link id="wd-lab4-link" href="/labs/lab4">Lab 4</Link></li>
         {/* With AI: Lab 5 link */}
         <li><Link id="wd-lab5-link" href="/labs/lab5">Lab 5</Link></li>
+        <li><Link id="wd-lab6-link" href="/labs/lab6">Lab 6</Link></li>
       </ul>
 
       {/* Kambaz link so graders can reach every required page */}
@@ -29,7 +30,7 @@ export default function Labs() {
         </a>
       </p>
       <p><a id="wd-server-github" href="https://github.com/Reha8795/webdev-server">webdev-server GitHub repository</a></p>
-      <p><a id="wd-server-link" href={process.env.NEXT_PUBLIC_HTTP_SERVER || "https://webdev-server-adhz.onrender.com"}>Deployed server root</a></p>
+      <p><a id="wd-server-link" href={process.env.NEXT_PUBLIC_HTTP_SERVER || "https://kambaz-quizzes-server-kw37.onrender.com"}>Deployed server root</a></p>
     </div>
   );
 }
